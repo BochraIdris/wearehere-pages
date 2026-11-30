@@ -46,12 +46,12 @@ var APP_STORE_URL = '';
 var code = (location.hash || '').replace(/^#/, '').replace(/[^A-Za-z0-9]/g, '').slice(0, 32);
 var T = {
   en: {title:"You're invited to Alaa's sky", lead:"A private space where Alaa's family and friends share photos, words, memories and plans to surround him with love.",
-       s1:'STEP 1', s1h:'Get the app', s1p:'Free, for iPhone. Only people with this invite can get in.', store:'Download on the App Store', soon:'App Store link coming soon',
-       s2:'STEP 2', s2h:'Open your invite', s2p:'Once the app is installed, come back to this page and tap the button.', open:'Open my invite',
+       s1:'STEP 1', s1h:'Get the app', s1p:'Free, for iPhone.', store:'Download on the App Store', soon:'App Store link coming soon',
+       s2:'STEP 2', s2h:'Open your invite', s2p:'Once the app is installed, come back to this page and tap the button. The app asks for your name, and the family lets you in.', open:'Open my invite',
        codep:'Or open the app, tap "I have a code instead", and type:', help:'Need help?', privacy:'Privacy'},
   ar: {title:'أنت مدعوّ إلى سماء علاء', lead:'مساحة خاصة يشارك فيها أهل علاء وأصدقاؤه الصور والكلمات والذكريات والخطط ليحيطوه بالحب.',
-       s1:'الخطوة 1', s1h:'حمّل التطبيق', s1p:'مجاني، للآيفون. لا يدخله إلا من لديه هذه الدعوة.', store:'حمّله من App Store', soon:'رابط App Store قريبًا',
-       s2:'الخطوة 2', s2h:'افتح دعوتك', s2p:'بعد تثبيت التطبيق، عُد إلى هذه الصفحة واضغط الزر.', open:'افتح دعوتي',
+       s1:'الخطوة 1', s1h:'حمّل التطبيق', s1p:'مجاني، للآيفون.', store:'حمّله من App Store', soon:'رابط App Store قريبًا',
+       s2:'الخطوة 2', s2h:'افتح دعوتك', s2p:'بعد تثبيت التطبيق، عُد إلى هذه الصفحة واضغط الزر. يسألك التطبيق عن اسمك، ثم تسمح لك العائلة بالدخول.', open:'افتح دعوتي',
        codep:'أو افتح التطبيق، اضغط «لديّ رمز بدلًا من ذلك»، واكتب:', help:'تحتاج مساعدة؟', privacy:'الخصوصية'}
 };
 var lang = (navigator.language || 'en').toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en';
