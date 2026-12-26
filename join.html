@@ -43,7 +43,9 @@ h1{font-size:28px;line-height:1.2;margin:0 0 8px}p.lead{color:#E4E9F4;margin:0 0
 // The App Store link is added once Apple approves the app.
 var APP_STORE_URL = 'https://apps.apple.com/app/id6837994364';
 // Android: the app is not in Google Play. This is the installable file (APK), sent directly.
-var APK_URL = '';
+// Expo keeps this file for 13 days from 26 December 2026 (until about 8 January 2027):
+// before then, host the APK somewhere permanent and change this line. The QR codes stay the same.
+var APK_URL = 'https://expo.dev/artifacts/eas/0vtu_pzdkF1DOQpJBD6yJobG7xUKCqMd0UAt7BA5eZ0.apk';
 // An Android phone (or the Android code on the poster, ...join.html?android#CODE) gets the Android steps.
 var ua = navigator.userAgent || '';
 var ios = /iphone|ipad|ipod/i.test(ua);
