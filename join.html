@@ -42,15 +42,23 @@ h1{font-size:28px;line-height:1.2;margin:0 0 8px}p.lead{color:#E4E9F4;margin:0 0
 <script>
 // The App Store link is added once Apple approves the app.
 var APP_STORE_URL = 'https://apps.apple.com/app/id6837994364';
+// Android: the app is not in Google Play. This is the installable file (APK), sent directly.
+var APK_URL = '';
+// An Android phone (or the Android code on the poster, ...join.html?android#CODE) gets the Android steps.
+var ua = navigator.userAgent || '';
+var ios = /iphone|ipad|ipod/i.test(ua);
+var android = !ios && (/android/i.test(ua) || /(^|[?&])android\b/.test((location.search || '').slice(1)));
 // The invite code travels after the # so it never reaches any server.
 var code = (location.hash || '').replace(/^#/, '').replace(/[^A-Za-z0-9]/g, '').slice(0, 32);
 var T = {
   en: {title:"You're invited to Alaa's sky", lead:"A private space where Alaa's family and friends celebrate his life, with photos, words and memories.",
        s1:'STEP 1', s1h:'Get the app', s1p:'Free, for iPhone.', store:'Download on the App Store', soon:'App Store link coming soon',
+       s1pA:'Free, for Android. It is not in Google Play, so your phone will ask you to allow the download. That is expected. Notifications are not available on Android.', storeA:'Download for Android', soonA:'Android download coming soon',
        s2:'STEP 2', s2h:'Open your invite', s2p:'Once the app is installed, come back to this page and tap the button. The app asks for your name, and the sky opens.', open:'Open my invite',
        codep:'Or open the app, tap "I have a code instead", and type:', help:'Need help?', privacy:'Privacy'},
   ar: {title:'أنت مدعوّ إلى سماء علاء', lead:'مساحة خاصة يحتفي فيها أهل علاء وأصدقاؤه بحياته، بالصور والكلمات والذكريات.',
        s1:'الخطوة 1', s1h:'حمّل التطبيق', s1p:'مجاني، للآيفون.', store:'حمّله من App Store', soon:'رابط App Store قريبًا',
+       s1pA:'مجاني، للأندرويد. التطبيق ليس في Google Play، لذلك سيطلب هاتفك السماح بالتنزيل، وهذا متوقَّع. الإشعارات غير متاحة على الأندرويد.', storeA:'حمّله للأندرويد', soonA:'تنزيل الأندرويد قريبًا',
        s2:'الخطوة 2', s2h:'افتح دعوتك', s2p:'بعد تثبيت التطبيق، عُد إلى هذه الصفحة واضغط الزر. يسألك التطبيق عن اسمك، ثم تنفتح السماء.', open:'افتح دعوتي',
        codep:'أو افتح التطبيق، اضغط «لديّ رمز بدلًا من ذلك»، واكتب:', help:'تحتاج مساعدة؟', privacy:'الخصوصية'}
 };
@@ -61,8 +69,10 @@ function render() {
   document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = t[el.getAttribute('data-t')]; });
   document.getElementById('lang').textContent = lang === 'ar' ? 'English' : 'عربي';
   var store = document.getElementById('store');
-  if (APP_STORE_URL) { store.href = APP_STORE_URL; store.textContent = t.store; store.className = 'btn dawn'; }
-  else { store.removeAttribute('href'); store.textContent = t.soon; store.className = 'btn dawn soon'; }
+  var url = android ? APK_URL : APP_STORE_URL;
+  if (android) document.querySelector('[data-t="s1p"]').textContent = t.s1pA;
+  if (url) { store.href = url; store.textContent = android ? t.storeA : t.store; store.className = 'btn dawn'; }
+  else { store.removeAttribute('href'); store.textContent = android ? t.soonA : t.soon; store.className = 'btn dawn soon'; }
   var open = document.getElementById('open');
   open.textContent = t.open;
   open.href = code ? 'wearehere://join?code=' + encodeURIComponent(code) : 'wearehere://';
